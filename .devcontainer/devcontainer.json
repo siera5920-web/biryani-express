@@ -1,0 +1,12 @@
+{
+  "name": "Biryani Express",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "chmod +x run.sh labs/get.sh labs/*/*.sh && pip install -q -r api/requirements-dev.txt",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Biryani Express", "onAutoForward": "notify" } }
+}
